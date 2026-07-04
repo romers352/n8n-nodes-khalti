@@ -1,0 +1,53 @@
+{
+  "name": "n8n-nodes-khalti",
+  "version": "1.0.1",
+  "description": "Official-quality n8n community node for Khalti ePayment (KPG-2)",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/nodes/Khalti/Khalti.node.js",
+  "types": "dist/nodes/Khalti/Khalti.node.d.ts",
+  "files": [
+    "dist/",
+    "nodes/Khalti/icon.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "n8n",
+    "khalti",
+    "payment",
+    "nepal",
+    "epayment",
+    "community-node",
+    "n8n-community-node-package"
+  ],
+  "engines": {
+    "node": ">=20.15"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/KhaltiApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Khalti/Khalti.node.js"
+    ]
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json && npm run copy:assets",
+    "copy:assets": "node -e \"const f=require('node:fs');const p=require('node:path');const s=p.join('nodes','Khalti','icon.png');const d=p.join('dist','nodes','Khalti','icon.png');f.mkdirSync(p.dirname(d),{recursive:true});f.copyFileSync(s,d)\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "n8n-workflow": ">=1.82.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "n8n-workflow": "^2.16.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}
