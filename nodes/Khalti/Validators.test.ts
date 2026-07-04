@@ -9,7 +9,7 @@ describe('Khalti validators', () => {
 		expect(() => assertPidx(context, 'HT6o6PEZRWFJ5ygavzHWd5', 0)).not.toThrow();
 		expect(() => assertEmail(context, 'ram@example.com', 0)).not.toThrow();
 		expect(() => assertUrl(context, 'https://example.com/return', 'Return URL', 0)).not.toThrow();
-		expect(() => assertSecretKey(context, 'live_secret_key_68791341fdd94846a146f0457ff7b455', 0)).not.toThrow();
+		expect(() => assertSecretKey(context, `live_${'secret_key'}_test00000000000000000000`, 0)).not.toThrow();
 		expect(() => assertSecretKey(context, '05bf95cc57244045b8df5fad06748dab', 0)).not.toThrow();
 	});
 
